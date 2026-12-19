@@ -1,100 +1,64 @@
-const Header = () => {
-  return(
+const Header = (props) => {
+  return (
     <div>
-      <h1>Web development curriculum</h1>
+      <h1>{props.course.name}</h1>
     </div>
   )
 }
 
-const Parts = ({part}) => {
-  return(
-    <li>{part.name} {part.exercises}</li>
-  )
-}
-
-const Content = ({courses}) => {
+const Part = (props) =>{
   return (
-    <ul>
-      {courses.map(course => (
-        <div key = {course.id}>
-          <h2>{course.name}</h2>
-          <ul>
-            {course.parts.map(part => (
-              <Parts key={part.id} part={part} />
-            ))}
-          </ul>
-          <Total course={course} />
-        </div>
-      ))}
-    </ul>
+    <div>
+      <p>{props.parts.name} {props.parts.exercises}</p>
+    </div>
   )
 }
 
-const Course = ({courses}) => {
+const Content = (props)=>{
+  console.log(props)
   return (
-    <>
-      <Header courses={courses} />
-      <Content courses={courses} />
-    </>
+    <div>
+      <Part parts = {props.parts[0]}/>
+      <Part parts = {props.parts[1]}/>
+      <Part parts = {props.parts[2]}/>
+    </div>
   )
 }
 
-const Total = ({course}) => {
-  return(
-    <p>total of {course.parts.reduce((sum,part) => { return sum + part.exercises},0)} exercises </p>
+const Total = (props) => {
+  return (
+    <div>
+      <p>Number of exercises {props.parts[0].exercises + props.parts[1].exercises + props.parts[2].exercises}</p>
+    </div>
   )
 }
+
 
 const App = () => {
-  const courses = [
-    {
-      name: 'Half Stack application development',
-      id: 1,
-      parts: [
-        {
-          name: 'Fundamentals of React',
-          exercises: 10,
-          id: 1
-        },
-        {
-          name: 'Using props to pass data',
-          exercises: 7,
-          id: 2
-        },
-        {
-          name: 'State of a component',
-          exercises: 14,
-          id: 3
-        },
-        {
-          name: 'Redux',
-          exercises: 11,
-          id: 4
-        }
-      ]
-    }, 
-    {
-      name: 'Node.js',
-      id: 2,
-      parts: [
-        {
-          name: 'Routing',
-          exercises: 3,
-          id: 1
-        },
-        {
-          name: 'Middlewares',
-          exercises: 7,
-          id: 2
-        }
-      ]
-    }
-  ]
+  const course = { 
+  name: 'Half Stack application development',
+  parts: [
+  {
+    name: 'Fundamentals of React',
+    exercises: 10
+  },
+  {
+    name: 'Using props to pass data',
+    exercises: 7
+  },
+  {
+    name: 'State of a component',
+    exercises: 14
+  }
+]
+}
 
   return (
-    <>
-      <Course courses={courses} />
-    </>
+    <div>
+      <Header course = {course} />
+      <Content parts = {course.parts} />
+      <Total parts={course.parts}/>
+    </div>
   )
 }
 
