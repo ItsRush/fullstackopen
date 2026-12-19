@@ -1,39 +1,42 @@
-const Header = ({name}) =>{
+const Header = () =>{
   return(
-    <h1>{name}</h1>
+    <h1>Web development curriculum</h1>
   )
 }
 
-const Part = ({part}) =>{
+const Parts = ({part}) =>{
   return(
     <li>{part.name} {part.exercises}</li>
   )
 }
-const Content = ({parts}) => {
-  return(
-    <>
-      {parts.map(part => 
-        <Part key={part.id} part={part} />
-      )}
-    </>
+const Content = ({courses}) => {
+  return (
+    <ul>
+      {courses.map(course => (
+        <div key = {course.id}>
+          <h2>{course.name}</h2>
+          <ul>
+            {course.parts.map(part => (
+              <Parts key={part.id} part={part} />
+            ))}
+          </ul>
+          <Total course={course} />
+        </div>
+      ))}
+    </ul>
   )
 }
 
-const Sum = ({parts}) =>{
-  const total = parts.reduce((sum,part) => {
-    console.log('what is happening', sum, part)
-    return sum+part.exercises
-  }, 0)
-  return(
-    <p>total of {total} exercises</p>
+const Total = ({course}) =>{
+  return (
+    <p>total of {course.parts.reduce((sum,part) => {return sum+part.exercises},0)} exercises</p>
   )
 }
-const Course = ({course})=>{
+const Course = ({courses})=>{
   return(
     <>
-    <Header name={course.name} />
-    <Content parts={course.parts} />
-    <Sum parts={course.parts} />
+    <Header />
+    <Content courses={courses} />
     </>
   )
 }
