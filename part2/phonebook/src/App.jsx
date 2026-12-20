@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import personService from './services/personService'
+import personServices from './services/personServices'
 import Filter from './components/Filter'
 import PersonForm from './components/PersonForm'
 import Persons from './components/Persons'
@@ -16,12 +16,12 @@ const App = () => {
   const [successMessage, setSuccessMessage] = useState('')
 
 
-  useEffect(()=>{
-    personService
+  useEffect(() => {
+    personServices
       .getAll()
-      .then(initialPersons => {
+      .then(initialPersons =>
         setPersons(initialPersons)
-      })
+      )
   }, [])
 
   const filteredPersons = search ? persons.filter(person => person.name.toLowerCase().includes(search.toLowerCase())) : persons
@@ -37,68 +37,63 @@ const App = () => {
   }
 
   const handleDelete = (id) => {
-    const personToDelete = persons.find(person => person.id === id)
+    const personToDelete = persons.find(person => person.id === id )
+    console.log('button pressed');
     
-    if(!personToDelete){
-      alert(`This person does not exist`)
-      return
-    }
-    if(window.confirm(`Delete ${personToDelete.name} ?`)) {
-      personService
+    if(window.confirm(`Delete ${personToDelete.name} ?`))
+    {
+      personServices
         .remove(id)
-        .then(() => {
+        .then(removedPerson => {
           setPersons(persons.filter(person => person.id !== id))
         })
         .catch(error => {
-          setErrorMessage(`${personToDelete.name} has already been removed from the server`)
-          setTimeout(() => {
-            setErrorMessage('')
-          }, 5000);
+          setErrorMessage(`Information of ${personToDelete.name} has already been removed from server`)
         })
     }
   }
 
-  const addPerson = (event) =>{
-    event.preventDefault()
-    const existingPerson =  persons.find(person => person.name.toLowerCase() === newName.toLowerCase())
-    
-    if(!newName)
-    {
-      alert('cant add without a name')
-    }
-
-    if(existingPerson) {
-      if(window.confirm(`${newName} is already added to phonebook, replace the old number with a new one?`))
+  const addPerson = (event) => {
+    event.preventDefault();
+    const existingPerson = persons.find(person => person.name.trim().toLowerCase() === newName.trim().toLowerCase())
+    if(existingPerson)
       {
-        const updatedPerson = {...existingPerson, number: newNumber}
-        personService
-          .update(existingPerson.id, updatedPerson)
-          .then(returnedPerson => {
-            setPersons(persons.map(person => person.id !== existingPerson.id ? person : returnedPerson))
-              setNewName('')
-              setNewNumber('')
-          })
+        if(window.confirm(`${newName} is already added to phonebook, replace the old number with the new one?`))
+        {
+          const updatedNumber = {
+            ...existingPerson,
+            number: newNumber
+          }
+          personServices
+            .update(existingPerson.id,updatedNumber)
+            .then(updatedNumber => {
+              setPersons(persons.map(person =>person.id === existingPerson.id ? updatedNumber : person ))
+              setSuccessMessage(`Changed the number for ${updatedNumber.name}`)
+              setTimeout(() => {
+                setSuccessMessage('')
+              }, 5000);
+            })
+        }
+        setNewName('')
+        setNewNumber('')
+        return
       }
-      return
-    }
-    const personObject = {
+    const newPerson = {
       name: newName,
       number: newNumber
     }
-
-    personService
-      .create(personObject)
+    personServices
+      .create(newPerson)
       .then(returnedPerson => {
         setPersons(persons.concat(returnedPerson))
-          setNewName('')
-          setNewNumber('')
-          setSuccessMessage(`Added ${personObject.name}`)
-          setTimeout(() => {
-            setSuccessMessage('')
-          }, 5000);
+        setSuccessMessage(`Added ${newPerson.name}`)
+        setTimeout(() => {
+          setSuccessMessage('')
+        }, 5000);
       })
+    setNewName('')
+    setNewNumber('')
   }
-
 
   return (
     <div>

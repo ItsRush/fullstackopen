@@ -1,23 +1,14 @@
 const Notification =({errorMessage, successMessage}) => {
-    if(errorMessage === '' && successMessage=== ''){
-        return null
-    }
-    const errorStyle = {
-        color: 'red',
-        border: '1px solid red',
-        backgroundColor: 'lightgray',
-        padding: '5px',
-        borderRadius: '5px',
-        marginBottom: '10px'
-    }
-    const successStyle = {
-        color: 'green',
-        border: '1px solid green',
-        backgroundColor: 'lightgray',
-        padding: '5px',
-        borderRadius: '5px',
-        marginBottom: '10px'
-    }
+  const successStyle = {
+    padding: 5,
+    color: 'green',
+    border: '1px solid green'
+  }
+  const errorStyle = {
+    padding: 5,
+    color: 'red',
+    border: '1px solid red'
+  }
     if(errorMessage){
         return(
             <div style={errorStyle}>
@@ -25,14 +16,13 @@ const Notification =({errorMessage, successMessage}) => {
             </div>
         )
     }
+    return(
+        <>
+        {successMessage ? <p style={successStyle}>{successMessage}</p> : ''}
+        {errorMessage ? <p style={errorStyle}>{errorMessage}</p> : ''}
+        </>
 
-    if(successMessage){
-        return (
-            <div style={successStyle}>
-                {successMessage}
-            </div>
-        )
-    }
+    )
 }
 
 export default Notification

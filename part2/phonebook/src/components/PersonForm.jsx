@@ -1,4 +1,4 @@
-const PersonForm =({addPerson, newName, handleName, newNumber, handleNumber})=>{
+const PersonForm =({addPerson, newName, handleName, newNumber, handleNumber}) => {
     return(
         <form onSubmit={addPerson}>
             <div>
